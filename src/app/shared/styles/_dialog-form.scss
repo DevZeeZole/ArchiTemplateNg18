@@ -1,0 +1,74 @@
+// Shared layout for create / edit popup forms (opened through PopupHelperService):
+//   .dg-page     → padded body (replaces the old p-card wrapper; the dialog already shows the title)
+//   .dg-section  → optional titled group of fields
+//   .dg-actions  → action bar pinned to the bottom of the dialog (Save / Update on the right)
+// Use it from a component stylesheet with:  @use '<relative path>/shared/styles/dialog-form';
+
+$dg-navy: #064b78;
+$dg-border: var(--p-content-border-color, #e2e8f0);
+$dg-muted: var(--p-text-muted-color, #64748b);
+$dg-surface: var(--p-content-background, #ffffff);
+
+.dg-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem 0;
+
+  // PrimeFlex grids inside the dialog: even spacing, full-width controls
+  .formgrid.grid, .grid { margin-top: 0; }
+  .field { margin-bottom: 0.85rem; }
+
+  p-floatlabel, p-iftalabel { display: block; }
+  p-select, p-inputnumber, p-inputNumber, p-datepicker, p-multiselect, p-dropdown { width: 100%; }
+
+  label:not(.p-floatlabel label) { font-size: 12px; }
+  .required::after { content: ' *'; color: #dc2626; }
+}
+
+.dg-section {
+  padding: 0.85rem 1rem 0.25rem;
+  border: 1px solid $dg-border;
+  border-radius: 10px;
+  background: $dg-surface;
+}
+
+.dg-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+  color: $dg-navy;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.dg-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0.25rem -1.25rem 0;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid $dg-border;
+  background: $dg-surface;
+  float: none !important;
+  clear: both;
+
+  // the old buttons carried their own spacing classes
+  .mr-2 { margin-right: 0 !important; }
+}
+
+.char-counter {
+  display: block;
+  margin-top: 4px;
+  color: #9ca3af;
+  font-size: 0.7rem;
+  text-align: right;
+}

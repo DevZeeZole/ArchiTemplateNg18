@@ -1,0 +1,12 @@
+@if (configError) {
+  <!-- assets/config/app-base-config.json missing or invalid: no API calls are made (NetworkSecurity.md, section 3) -->
+  <div class="config-error">
+    <i class="pi pi-exclamation-triangle"></i>
+    <h2>Application configuration error</h2>
+    <p>{{ configError }}</p>
+    <p class="config-error-hint">Check <code>assets/config/app-base-config.json</code> on the server, then refresh the page.</p>
+  </div>
+} @else {
+  <app-dynamic-side-bar></app-dynamic-side-bar>
+  <router-outlet></router-outlet>
+}

@@ -1,0 +1,23 @@
+<div class="nv-page" *ngIf="note; else loading">
+    <div class="nv-head">
+        <span class="nv-id">#{{ note.noteId }}</span>
+        <h3>{{ note.noteDetails }}</h3>
+        <p>{{ note.noteDescription || 'No description' }}</p>
+    </div>
+
+    <dl class="nv-meta">
+        <dt>Status</dt>
+        <dd>{{ statusName(note.status) }}</dd>
+        <dt>Created</dt>
+        <dd>{{ note.sys_DateCreated | date: 'yyyy-MM-dd hh:mm a' }} · user {{ note.createdBy }}</dd>
+        <dt>Last modified</dt>
+        <dd>{{ note.sys_DateLastModified | date: 'yyyy-MM-dd hh:mm a' }} · user {{ note.lastModifiedBy }}</dd>
+    </dl>
+
+    <div class="flex justify-content-end">
+        <p-button icon="pi pi-times" label="Close" severity="secondary" [outlined]="true" (onClick)="close()" />
+    </div>
+</div>
+<ng-template #loading>
+    <div class="nv-page text-500">Loading…</div>
+</ng-template>

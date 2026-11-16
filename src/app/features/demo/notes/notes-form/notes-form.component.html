@@ -1,0 +1,30 @@
+<div class="dg-page">
+    <form [formGroup]="FV.formGroup" novalidate>
+        <div class="formgrid grid">
+            <div class="field col-12 md:col-6">
+                <label for="noteDetails" class="required">Note Details</label>
+                <input
+                    id="noteDetails" formControlName="noteDetails"
+                    type="text" pInputText [attr.maxlength]="fieldMaxLength.shortDescription"
+                    class="cs-input-font-size-12 w-full" />
+                <small class="p-error">{{ FV.getError('noteDetails') }}</small>
+                <small class="char-counter">{{ (FV.getValue('noteDetails') || '').length }} / {{ fieldMaxLength.shortDescription }}</small>
+            </div>
+            <div class="field col-12 md:col-6">
+                <label for="noteDescription">Description</label>
+                <input
+                    id="noteDescription" formControlName="noteDescription"
+                    type="text" pInputText [attr.maxlength]="fieldMaxLength.shortDescription"
+                    class="cs-input-font-size-12 w-full" />
+                <small class="char-counter">{{ (FV.getValue('noteDescription') || '').length }} / {{ fieldMaxLength.shortDescription }}</small>
+            </div>
+        </div>
+        <div class="dg-actions">
+            <p-button
+                styleClass="p-button-raised cs-font-size-12"
+                (onClick)="onClickCreateOrUpdateNotes()"
+                icon="pi pi-check" [label]="noteId > 0 ? 'Update' : 'Save'">
+            </p-button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,49 @@
+<aside class="erp-sidebar">
+  <div class="erp-brand" pTooltip="Dashboard" tooltipPosition="right" (click)="goToDashboard()">
+    <span class="erp-brand-ink">Ng</span><span class="erp-brand-accent">18</span>
+  </div>
+
+  <!-- Module rail: icon well + readable name; the active module is filled with the accent -->
+  <nav class="erp-rail" aria-label="Modules">
+    <ul class="erp-rail-list">
+      <li *ngFor="let feature of featureMenus">
+        <a
+          class="erp-nav-link"
+          [ngClass]="{
+            'active-link': feature.isAvailable !== false && (isActive(feature.routerLink) || activeItem === feature),
+            'locked-link': feature.isAvailable === false
+          }"
+          [attr.aria-disabled]="feature.isAvailable === false"
+          [pTooltip]="feature.isAvailable === false ? feature.label + ' · locked' : feature.label"
+          tooltipPosition="right" [showDelay]="400"
+          (click)="onContextMenu($event, feature)">
+          <span class="erp-nav-well" aria-hidden="true">
+            <i *ngIf="feature.icon?.startsWith('pi')" [class]="feature.icon"></i>
+            <span *ngIf="feature.icon && !feature.icon.startsWith('pi')" class="material-icons-outlined">{{ feature.icon }}</span>
+            <span *ngIf="feature.isAvailable === false" class="erp-nav-lock"><i class="pi pi-lock"></i></span>
+          </span>
+          <span class="erp-nav-label">{{ feature.label }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- one shared module menu for the whole rail -->
+    <p-contextmenu #cm [model]="featureMenuItems" appendTo="body" (onHide)="onHide()">
+      <ng-template #item let-item>
+        <a
+          [routerLink]="item.disabled ? null : item.routerLink"
+          class="p-contextmenu-item-link"
+          [class.locked-menu-item]="item.disabled"
+          [attr.aria-disabled]="item.disabled"
+          (click)="onMenuItemClick($event, item)">
+          <span *ngIf="item.icon?.startsWith('pi')" [class]="item.icon"></span>
+          <span *ngIf="item.icon && !item.icon.startsWith('pi')" class="material-icons-outlined"
+            style="font-size: 20px; vertical-align: middle;">{{ item.icon }}</span>
+          <span class="ml-2">{{ item.label }}</span>
+          <i *ngIf="item.disabled" class="pi pi-lock ml-auto lock-icon" aria-hidden="true"></i>
+          <i *ngIf="item.items" class="pi pi-angle-right ml-auto"></i>
+        </a>
+      </ng-template>
+    </p-contextmenu>
+  </nav>
+</aside>

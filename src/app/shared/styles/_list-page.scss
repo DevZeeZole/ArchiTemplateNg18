@@ -1,0 +1,376 @@
+// Shared layout for ERP list pages (sales order, sales invoice, payment, customer group …):
+//   .lp-header   → icon + title, primary "New" action on the right
+//   .lp-toolbar  → status tabs, filter fields, quick date ranges, search, reset
+//   .lp-table    → table card: document cell, customer cell, amount, status pill, row actions, empty state
+// Use it from a component stylesheet with:  @use '<relative path>/shared/styles/list-page';
+
+$lp-navy: #064b78;
+$lp-border: var(--p-content-border-color, #e2e8f0);
+$lp-muted: var(--p-text-muted-color, #64748b);
+$lp-surface: var(--p-content-background, #ffffff);
+$lp-surface-soft: var(--p-surface-50, #f8fafc);
+
+.lp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- header ---------- */
+.lp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid $lp-border;
+  border-left: 4px solid $lp-navy;
+  border-radius: 10px;
+  background: $lp-surface;
+}
+
+.lp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.lp-header-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: $lp-navy;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.lp-title {
+  margin: 0;
+  color: $lp-navy;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ---------- toolbar ---------- */
+.lp-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid $lp-border;
+  border-radius: 10px;
+  background: $lp-surface;
+}
+
+.lp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: $lp-surface-soft;
+}
+
+.lp-tab {
+  display: inline-flex;
+  flex: 1 1 130px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: $lp-muted;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  .lp-tab-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+
+  &:hover { background: $lp-surface; color: #1e293b; }
+
+  &.active {
+    border-color: $lp-border;
+    background: $lp-surface;
+    color: #1e293b;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+
+    .lp-tab-dot { opacity: 1; }
+  }
+
+  &.tab-pending .lp-tab-dot { background: #f59e0b; }
+  &.tab-raised .lp-tab-dot { background: #3b82f6; }
+  &.tab-approved .lp-tab-dot { background: #22c55e; }
+  &.tab-rejected .lp-tab-dot { background: #dc2626; }
+  &.tab-cancelled .lp-tab-dot { background: #64748b; }
+}
+
+.lp-tab-count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--p-surface-200, #e2e8f0);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.lp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+
+  > p-floatlabel { flex: 1 1 170px; min-width: 150px; max-width: 240px; }
+}
+
+.lp-search {
+  position: relative;
+  display: block;
+  flex: 1 1 260px;
+  max-width: 460px;
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    color: $lp-muted;
+    font-size: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  input { padding-left: 2.1rem; }
+}
+
+.lp-ranges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.lp-range {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid $lp-border;
+  border-radius: 999px;
+  background: $lp-surface;
+  color: $lp-muted;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { border-color: rgba(6, 75, 120, 0.4); color: $lp-navy; }
+  &.active { border-color: $lp-navy; background: $lp-navy; color: #fff; }
+}
+
+.lp-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+/* ---------- table card ---------- */
+.lp-table {
+  overflow: hidden;
+  border: 1px solid $lp-border;
+  border-radius: 10px;
+  background: $lp-surface;
+
+  th {
+    font-size: 10px !important;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+}
+
+.lp-doc {
+  display: flex;
+  flex-direction: column;
+
+  strong { color: $lp-navy; font-size: 12px; white-space: nowrap; }
+  span { color: $lp-muted; font-size: 11px; }
+}
+
+.lp-customer {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.lp-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #e0ecf4;
+  color: $lp-navy;
+  font-size: 11px;
+  font-weight: 700;
+
+  &.lp-avatar-group { background: #dbeafe; color: #1d4ed8; }
+}
+
+.lp-customer-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  span { color: $lp-muted; font-size: 11px; }
+}
+
+.lp-date {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lp-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  &.status-pending { background: #fffbeb; color: #b45309; }
+  &.status-raised { background: #eff6ff; color: #1d4ed8; }
+  &.status-approved { background: #f0fdf4; color: #15803d; }
+  &.status-rejected { background: #fef2f2; color: #dc2626; }
+  &.status-cancelled { background: #f1f5f9; color: #475569; }
+}
+
+.lp-progress {
+  margin-top: 2px;
+  color: $lp-muted;
+  font-size: 10px;
+}
+
+.lp-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  white-space: nowrap;
+}
+
+.lp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 2rem 1rem;
+  color: $lp-muted;
+  font-size: 12px;
+  text-align: center;
+
+  i { font-size: 1.8rem; color: #cbd5e1; }
+  strong { color: #334155; font-size: 13px; }
+}
+
+.lp-total-row td {
+  background: $lp-surface-soft !important;
+  font-weight: 700;
+}
+
+/* ---------- master-data extras ---------- */
+// small chip under a page title (e.g. the parent record of a side panel list)
+.mc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--p-surface-100, #f1f5f9);
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+
+  i { color: $lp-muted; font-size: 10px; }
+}
+
+// drill-down trail under a page title (e.g. Customer Groups › Group › Center), parents are links
+.lp-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 4px;
+  color: $lp-muted;
+  font-size: 11px;
+
+  a {
+    color: $lp-navy;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+  }
+  i { font-size: 9px; }
+  strong { color: #334155; }
+}
+
+// clickable record name that drills down to the child list
+.lp-drill {
+  cursor: pointer;
+
+  &:hover strong { color: $lp-navy; text-decoration: underline; }
+}
+
+// neutral tag for a category / type value in a table cell
+.mc-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e6f0f6;
+  color: $lp-navy;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// active / inactive flag
+.mc-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 11px;
+  font-weight: 700;
+
+  &::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  &.on { color: #15803d; }
+  &.off { color: #94a3b8; }
+}

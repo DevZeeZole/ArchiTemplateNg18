@@ -1,0 +1,57 @@
+//angular style
+@import "material-icons/iconfont/material-icons.css";
+
+// primeng style
+@import "primeflex/primeflex.css";
+@import "primeicons/primeicons.css";
+// custom style
+@import './assets/custom_style/variables.scss';
+@import './assets/custom_style/typography.scss';
+@import './assets/custom_style/colors.scss';
+@import './assets/custom_style/prime_overide.scss';
+@import './assets/custom_style/app_layout.scss';
+
+* {
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 0px !important;
+    margin: 0px !important;
+    font-size: var(--font-size-14);
+    background: var(--erp-color-bg);
+    color: var(--erp-color-text);
+}
+
+img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #bbbbbb;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar:horizontal {
+    height: 8px;
+}
+
+.required:after {
+    content: " *";
+    color: red;
+}
+
+.no-wrap {
+    white-space: nowrap;
+}

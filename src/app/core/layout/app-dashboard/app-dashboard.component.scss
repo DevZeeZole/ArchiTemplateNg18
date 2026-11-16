@@ -1,0 +1,61 @@
+.db-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.db-hero {
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--erp-color-neutral-300);
+  border-left: 4px solid var(--erp-color-accent);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.db-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.db-subtitle {
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.db-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 1.1rem 1rem;
+  border: 1px solid var(--erp-color-neutral-300);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--erp-color-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms, box-shadow 150ms;
+
+  i, .material-icons-outlined { color: var(--erp-color-accent); font-size: 1.6rem; }
+  strong { font-size: 14px; }
+  span { color: #64748b; font-size: 11px; }
+
+  &:hover:not(.locked) { border-color: var(--erp-color-accent); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
+  &.locked { opacity: 0.5; cursor: not-allowed; }
+}
+
+// Initial backend status / version check
+.db-api-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 13px;
+  color: var(--erp-color-neutral-600);
+
+  &[data-state='ok'] { color: #15803d; }
+  &[data-state='failed'] { color: #b91c1c; }
+}

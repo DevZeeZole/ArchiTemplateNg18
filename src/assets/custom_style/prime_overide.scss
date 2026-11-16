@@ -1,0 +1,207 @@
+.p-button.cs-font-size-8 {
+     font-size: var(--font-size-8);
+}
+.p-button.cs-font-size-10 {
+    font-size: var(--font-size-10);
+}
+.p-button.cs-font-size-12 {
+    font-size: var(--font-size-12);
+}
+.p-splitbutton.cs-font-size-12 .p-button {
+  font-size: var(--font-size-12);
+}
+
+.p-splitbutton.cs-font-size-12 .p-button-icon,
+.p-splitbutton.cs-font-size-12 .p-button-label {
+  font-size: inherit;
+}
+/* Make icon and label inherit from parent .p-button */
+.p-button.cs-font-size-8 .p-button-icon,
+.p-button.cs-font-size-10 .p-button-icon,
+.p-button.cs-font-size-12 .p-button-icon,
+.p-button.cs-font-size-8 .p-button-label,
+.p-button.cs-font-size-10 .p-button-label,
+.p-button.cs-font-size-12 .p-button-label {
+    font-size: inherit;
+}
+/* Utility font-size classes for inputs */
+.p-inputtext.cs-input-font-size-8 {
+    font-size: var(--font-size-8) !important;
+}
+.p-inputtext.cs-input-font-size-10 {
+    font-size: var(--font-size-10) !important;
+}
+.p-inputtext.cs-input-font-size-12 {
+    font-size: var(--font-size-12) !important;
+}
+
+/* Apply font size to input itself */ 
+// p-breadcrumb --------------------------------------------
+.p-breadcrumb.cs-font-size-8 {
+    font-size: var(--font-size-8);
+}
+.p-breadcrumb.cs-font-size-10 {
+    font-size: var(--font-size-10);
+}
+.p-breadcrumb.cs-font-size-12 {
+    font-size: var(--font-size-12);
+}
+
+// 
+/* Base custom button */
+.p-button.p-button-custom {
+  display: inline-flex !important;
+  padding: 0 !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+}
+
+/* Size variants */
+.p-button.p-button-custom.cs-btn-size-20 {
+  width: var(--btn-size-20) !important;
+  height: var(--btn-size-20) !important;
+  font-size: 0.7rem !important;
+}
+
+.p-button.p-button-custom.cs-btn-size-24 {
+  width: var(--btn-size-24) !important;
+  height: var(--btn-size-24) !important;
+  font-size: 0.8rem !important;
+}
+
+.p-button.p-button-custom.cs-btn-size-28 {
+  width: var(--btn-size-28) !important;
+  height: var(--btn-size-28) !important;
+  font-size: 0.875rem !important;
+}
+
+.p-button.p-button-custom.cs-btn-size-32 {
+  width: var(--btn-size-32) !important;
+  height: var(--btn-size-32) !important;
+  font-size: 0.9rem !important;
+}
+
+.p-button.p-button-custom.cs-btn-size-36 {
+  width: var(--btn-size-36) !important;
+  height: var(--btn-size-36) !important;
+  font-size: 1rem !important;
+}
+
+.p-button.p-button-custom.cs-btn-size-40 {
+  width: var(--btn-size-40) !important;
+  height: var(--btn-size-40) !important;
+  font-size: 1.125rem !important;
+}
+ 
+
+/* ===========================================================
+   PRIME BUTTON COLOR OVERRIDES
+   =========================================================== */
+:root {
+  --cyan-bg-color: #2d6b7e;
+  --cyan-bg-hover-color: #245361; /* Darker shade of cyan */
+}
+
+/* 🔹 Default (no severity) - custom cyan */
+.p-button:not(.p-button-primary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-warn):not(.p-button-danger):not(.p-button-secondary) {
+  background-color: var(--cyan-bg-color);
+  border-color: var(--cyan-bg-color);
+  color: #fff;
+}
+
+.p-button:not(.p-button-primary):not(.p-button-success):not(.p-button-info):not(.p-button-warning):not(.p-button-warn):not(.p-button-danger):not(.p-button-secondary):hover {
+  background-color: var(--cyan-bg-hover-color);
+  border-color: var(--cyan-bg-hover-color);
+  color: #fff;
+}
+
+/* 🔹 Primary */
+.p-button[severity='primary'],
+.p-button.p-button-primary {
+  background-color: #0fa4e9 !important;
+  border-color: #0fa4e9 !important;
+  color: #fff !important;
+}
+.p-button[severity='primary']:hover,
+.p-button.p-button-primary:hover {
+  background-color: #0d85bc !important;
+  border-color: #0d85bc !important;
+}
+
+/* 🔹 Success */
+.p-button[severity='success'],
+.p-button.p-button-success {
+  background-color: #22c55e !important;
+  border-color: #22c55e !important;
+  color: #fff !important;
+}
+.p-button[severity='success']:hover,
+.p-button.p-button-success:hover {
+  background-color: #16a34a !important;
+  border-color: #16a34a !important;
+}
+
+/* 🔹 Info */
+.p-button[severity='info'],
+.p-button.p-button-info {
+  background-color: #06b6d4 !important;
+  border-color: #06b6d4 !important;
+  color: #fff !important;
+}
+.p-button[severity='info']:hover,
+.p-button.p-button-info:hover {
+  background-color: #0891b2 !important;
+  border-color: #0891b2 !important;
+}
+
+/* 🔹 Warning */
+.p-button[severity='warn'],
+.p-button[severity='warning'],
+.p-button.p-button-warn,
+.p-button.p-button-warning {
+  background-color: #ffbc48 !important;
+  border-color: #ffbc48 !important;
+  color: #fff !important;
+}
+.p-button[severity='warn']:hover,
+.p-button[severity='warning']:hover,
+.p-button.p-button-warn:hover,
+.p-button.p-button-warning:hover {
+  background-color: #c29547 !important;
+  border-color: #c29547 !important;
+  color: #fff !important;
+}
+
+/* 🔹 Danger */
+.p-button[severity='danger'],
+.p-button.p-button-danger {
+  background-color: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: #fff !important;
+}
+.p-button[severity='danger']:hover,
+.p-button.p-button-danger:hover {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #fff !important;
+}
+
+/* 🔹 Secondary */
+.p-button[severity='secondary'],
+.p-button.p-button-secondary {
+  background-color: #64748b !important;
+  border-color: #64748b !important;
+  color: #fff !important;
+}
+.p-button[severity='secondary']:hover,
+.p-button.p-button-secondary:hover {
+  background-color: #475569 !important;
+  border-color: #475569 !important;
+  color: #fff !important;
+}
+
+

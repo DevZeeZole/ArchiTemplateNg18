@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+out-tsc/
+
+# angular cache
+.angular/
+
+# environment
+.env
+
+# mac
+.DS_Store
+
+# logs
+npm-debug.log
+yarn-error.log

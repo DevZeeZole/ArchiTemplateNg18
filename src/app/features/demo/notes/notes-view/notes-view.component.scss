@@ -1,0 +1,32 @@
+.nv-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 13px;
+}
+
+.nv-head {
+  padding: 1rem;
+  border-left: 4px solid var(--erp-color-accent);
+  border-radius: 10px;
+  background: var(--erp-color-bg);
+
+  h3 { margin: 0.25rem 0; font-size: 1.1rem; }
+  p { margin: 0; color: #64748b; }
+}
+
+.nv-id {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nv-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+
+  dt { color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  dd { margin: 0; }
+}

@@ -1,0 +1,28 @@
+<div
+  *ngIf="visible"
+  class="custom-sidebar-backdrop"
+  (click)="onBackdropClick($event)">
+
+  <div
+    class="custom-sidebar-panel"
+    (click)="$event.stopPropagation()"
+    [style.width]="width">
+
+    <!-- Sticky Header -->
+    <div class="custom-sidebar-header">
+      <h3>{{ header }}</h3>
+      <button pButton class="p-button-custom" (click)="handleSidebarCloseSubmit()">X</button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="custom-sidebar-body">
+      <ng-template #dynamicComponentContainer></ng-template>
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="custom-sidebar-footer">
+      <h3>&nbsp;</h3>
+    </div>
+
+  </div>
+</div>

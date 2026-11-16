@@ -1,0 +1,84 @@
+// App-wide tokens for the shell (sidebar, topbar, dialogs, toast). Change the accent here.
+:root {
+  --erp-color-accent: #155e75;
+  --erp-color-accent-100: #d6e1e4;
+  --erp-color-accent-700: #2d6b7e;
+  --erp-color-accent-800: #0b3b4a;
+  --erp-color-bg: #f4f6f8;
+  --erp-color-text: #1e293b;
+  --erp-color-neutral-200: #e5e7eb;
+  --erp-color-neutral-300: #e2e8f0;
+  --erp-color-neutral-600: #64748b;
+
+  --erp-side-bg: #0f2a36;
+  --erp-side-ink: #ffffff;
+  --erp-side-ink-muted: #b6c6cd;
+
+  --erp-tone-success: #16a34a;  --erp-ink-success: #15803d;
+  --erp-tone-error: #dc2626;    --erp-ink-error: #b91c1c;
+  --erp-tone-warning: #f59e0b;  --erp-ink-warning: #b45309;
+}
+
+.erp-brand-ink { color: var(--erp-color-text); }
+.erp-brand-accent { color: var(--erp-color-accent); }
+
+// ================================================================ TOAST (ConfirmDialogWrapperComponent)
+.p-toast.erp-toast { width: min(380px, calc(100vw - 48px)); }
+// PrimeNG's own message box is only a wrapper here — the card below draws everything
+.p-toast.erp-toast .p-toast-message {
+  margin: 0 0 8px; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none;
+}
+
+.erp-toast-card {
+  --t-tone: var(--erp-color-accent); --t-ink: var(--erp-color-accent-700);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px 14px 12px;
+  border: 1px solid var(--erp-color-neutral-300); border-left: 4px solid var(--t-tone); border-radius: 12px;
+  background: #ffffff; color: var(--erp-color-text);
+  box-shadow: 0 12px 32px rgba(22, 27, 38, .14);
+  &[data-kind='success'] { --t-tone: var(--erp-tone-success); --t-ink: var(--erp-ink-success); }
+  &[data-kind='error']   { --t-tone: var(--erp-tone-error);   --t-ink: var(--erp-ink-error); }
+  &[data-kind='warning'] { --t-tone: var(--erp-tone-warning); --t-ink: var(--erp-ink-warning); }
+  &:hover .erp-toast-bar { animation-play-state: paused; }
+}
+.erp-toast-icon {
+  flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px;
+  background: color-mix(in srgb, var(--t-tone) 14%, transparent); color: var(--t-tone);
+}
+.erp-toast-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.erp-toast-title { font-weight: 800; font-size: 10px; letter-spacing: .14em; color: var(--t-ink); }
+.erp-toast-message { font-size: 13px; color: var(--erp-color-text); overflow-wrap: anywhere; }
+.erp-toast-close {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border-radius: 8px;
+  border: 0; background: transparent; cursor: pointer; color: var(--erp-color-neutral-600);
+  &:hover { background: var(--erp-color-neutral-200); color: var(--erp-color-text); }
+}
+.erp-toast-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--t-tone); opacity: .55; transform-origin: left;
+  animation: erp-toast-bar 2.8s linear forwards;
+}
+@keyframes erp-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+// ================================================================ DIALOG header (PopupHelperService)
+.p-dialog .p-dialog-header {
+  margin: 5px;
+  padding: 10px;
+  border-radius: 10px !important;
+  background: linear-gradient(90deg, var(--erp-color-accent-700) 0%, var(--erp-color-accent-100) 100%) !important;
+  color: #ffffff;
+}
+
+// ================================================================ module menu (sidebar context menu)
+.p-contextmenu,
+.p-contextmenu-item-link,
+.p-menu .p-menu-item-link { font-size: 12px; }
+
+.locked-menu-item {
+  cursor: not-allowed !important;
+  opacity: 0.5;
+  filter: grayscale(1);
+
+  &:hover { background-color: transparent !important; color: inherit !important; }
+}

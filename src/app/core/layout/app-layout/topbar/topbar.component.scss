@@ -1,0 +1,20 @@
+.erp-topbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  margin: 4px 4px 0 0;
+  padding: 0 8px;
+  border: 1px solid var(--erp-color-neutral-300);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.erp-tb-crumbs {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+
+  ::ng-deep .p-breadcrumb { padding: 0.4rem 0.5rem; border: none; background: transparent; }
+}

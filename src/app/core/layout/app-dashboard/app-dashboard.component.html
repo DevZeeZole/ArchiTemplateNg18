@@ -1,0 +1,23 @@
+<div class="db-page">
+  <div class="db-hero">
+    <div class="db-title"><span class="erp-brand-ink">ZeeZole</span> <span class="erp-brand-accent">AI</span></div>
+    <div class="db-subtitle">{{ modules.length ? 'Pick a module to start' : 'No modules available yet' }}</div>
+    <div class="db-api-check" [attr.data-state]="backendState">
+      <i class="pi" [class.pi-spin]="backendState === 'running'" [class.pi-spinner]="backendState === 'running'"
+        [class.pi-check-circle]="backendState === 'ok'" [class.pi-times-circle]="backendState === 'failed'"></i>
+      <span>{{ backendMessage }}</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col-12 sm:col-6 lg:col-3" *ngFor="let module of modules">
+      <button type="button" class="db-tile" [class.locked]="module.disabled" [disabled]="module.disabled"
+        (click)="openModule(module)">
+        <i *ngIf="module.icon?.startsWith('pi')" [class]="module.icon"></i>
+        <span *ngIf="module.icon && !module.icon.startsWith('pi')" class="material-icons-outlined">{{ module.icon }}</span>
+        <strong>{{ module.label }}</strong>
+        <span>{{ module.disabled ? 'Locked' : (module.items?.length ?? 0) + ' page(s)' }}</span>
+      </button>
+    </div>
+  </div>
+</div>
